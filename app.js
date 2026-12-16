@@ -31,8 +31,9 @@ function initSignup() {
 }
 
 /* Pull the published roster from the league repo so every signup email
-   carries the list of prior signups, and the page can show a count. */
+   carries the list of prior signups, and the page can show who's in. */
 async function primeRoster() {
+  const note = $("#roster-note");
   try {
     const res = await fetch(ROSTER_URL + "?v=" + Date.now());
     if (!res.ok) throw new Error("HTTP " + res.status);
@@ -46,14 +47,24 @@ async function primeRoster() {
       prev.value = "none yet, this is the first signup";
     }
 
-    const count = $("#signup-count");
-    if (players.length === 1) {
-      count.textContent = "1 neighbor is already in.";
-    } else if (players.length > 1) {
-      count.textContent = players.length + " neighbors are already in.";
+    if (!players.length) {
+      note.textContent = "No names on the board yet. Be the first.";
+      return;
     }
+    note.textContent =
+      players.length === 1
+        ? "1 neighbor is already in."
+        : players.length + " neighbors are already in.";
+    const list = $("#roster");
+    list.innerHTML = "";
+    players.forEach((p) => {
+      const li = document.createElement("li");
+      li.textContent = p;
+      list.appendChild(li);
+    });
   } catch (err) {
     console.error("Roster unavailable:", err);
+    note.textContent = "Could not load the list right now. Sign up anyway, it still counts.";
   }
 }
 

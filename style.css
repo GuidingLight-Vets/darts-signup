@@ -166,7 +166,24 @@ main {
 .signup-msg.ok { color: var(--green-bright); }
 .signup-msg.err { color: #e07b6a; }
 
-#signup-count { margin-top: 10px; font-size: 15px; }
+/* ---------- roster chips ---------- */
+
+.chips {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chips li {
+  padding: 7px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 15px;
+}
 
 /* ---------- facts list ---------- */
 

@@ -8,7 +8,7 @@ Standalone signup page for the Lia Darts League. This is the link to hand out to
 
 - One page, one field: name. The form POSTs to a FormSubmit relay that emails each signup to the commissioner, then bounces the person back here with a confirmation message.
 - Each signup email includes a `previous_signups` field: the roster as published in the league repo's `data/league.json` at the moment of submission (fetched cross-origin). Keep that roster file current as signups arrive and every email carries the complete list so far.
-- The page also shows a "N neighbors are already in" counter from the same roster file.
+- A "Who's in so far" section lists everyone on the roster (name chips plus a count) from the same roster file. Names appear there once they are added to `darts-league/data/league.json`, so keep it current as signup emails arrive.
 
 ## Relationship to `darts-league`
 
