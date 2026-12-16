@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lia Darts League · Sign Up</title>
+  <meta name="description" content="Sign up for the Lia Darts League. Just your name, that is the whole form.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎯</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <svg class="board-mark" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="47" fill="#14181d" stroke="#f2ead8" stroke-width="2"/>
+      <circle cx="50" cy="50" r="34" fill="#f2ead8"/>
+      <circle cx="50" cy="50" r="22" fill="#14181d"/>
+      <circle cx="50" cy="50" r="12" fill="#2e7d4f"/>
+      <circle cx="50" cy="50" r="5.5" fill="#c14433"/>
+    </svg>
+    <p class="season-chip">Season 1 · Winter 2027</p>
+    <h1>Lia Darts League</h1>
+    <p class="tagline">Two person teams. Apartment complex glory.</p>
+  </header>
+
+  <main>
+
+    <section id="signup" class="card signup-card">
+      <h2>Put your name in</h2>
+      <form id="signup-form" method="POST" action="#" autocomplete="off">
+        <label for="player-name">Your name</label>
+        <div class="form-row">
+          <input id="player-name" name="name" type="text" inputmode="text" minlength="2" maxlength="60" placeholder="e.g. Sam from 3C" required>
+          <button type="submit" class="btn">I'm in</button>
+        </div>
+        <input type="hidden" name="_subject" id="signup-subject" value="Darts league signup">
+        <input type="hidden" name="previous_signups" id="prev-signups" value="(roster did not load)">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://guidinglight-vets.github.io/darts-signup/?joined=1#signup">
+        <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p id="signup-msg" class="signup-msg" role="status"></p>
+      </form>
+      <p id="signup-count" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>How this works</h2>
+      <ul class="facts">
+        <li>Just your name. That is the whole signup. No partner, no gear, no experience needed.</li>
+        <li>Teams of two get drawn at launch night: everyone throws 9 darts for seeding, then the best throwers are paired with the newest. Every team has a real shot.</li>
+        <li>One match night a week, about an hour, always done by 10 pm.</li>
+        <li>The full league site, with the rules, your team, the schedule, and standings, drops once signups close.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Run by your neighbors, for your neighbors. Questions? You know where we live.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
