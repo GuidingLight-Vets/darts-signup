@@ -13,8 +13,6 @@ function setMsg(text, cls) {
 function initSignup() {
   const form = $("#signup-form");
 
-  /* Relay endpoint, base64 to keep the address out of plain-text scrapes. */
-  form.action = "https://formsubmit.co/" + atob("eWFzaHVhLmJyb29tZmllbGRAZ21haWwuY29t");
 
   const params = new URLSearchParams(window.location.search);
   if (params.get("joined") === "1") {
